@@ -7,7 +7,7 @@ readme = "README.md"
 authors = [
     { name = "miclon", email = "jcnd@163.com" }
 ]
-requires-python = ">=3.8"
+requires-python = ">=3.10"
 dependencies = [
     "boto3>=1.37.38",
     "typing-extensions>=4.1.0",
