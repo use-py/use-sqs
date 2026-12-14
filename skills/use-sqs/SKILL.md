@@ -7,7 +7,7 @@ description: "当需要用 use-sqs 收发 AWS SQS 消息、监听队列、发布
 
 # use-sqs
 
-基准版本：**use-sqs 0.1.1**（仓库 `main` commit `03a454d`，2026-12-10）。Python 下限 **3.11**。
+基准版本：**use-sqs 0.2.1**（发布 commit `88b5ff7`，tag `0.2.1`，2026-12-14）。Python 下限 **3.11**。
 本文件以仓库 `src/`、`pyproject.toml`、README 和 `tests/` 为准；仓库 README 只包含包名，没有完整用法。示例只构造客户端、校验参数或注入测试替身，不访问真实云服务。
 
 ## When to use / When not to use
@@ -282,7 +282,7 @@ uv sync --extra test
 uv run pytest -q
 ```
 
-预期：`10 passed`；可能出现一条 pytest-asyncio 配置 warning 和测试文件里的 invalid escape sequence DeprecationWarning。
+预期：`11 passed`；可能出现一条 pytest-asyncio 配置 warning 和测试文件里的 invalid escape sequence DeprecationWarning。
 
 隔离环境安装仓库源码并验证公开 API：
 
@@ -307,7 +307,7 @@ REQUIRED = [
     "useSNS",
 ]
 
-assert use_sqs.__version__ == "0.1.1"
+assert use_sqs.__version__ == "0.2.1"
 assert use_sqs.useSQS is use_sqs.SQSStore
 assert use_sqs.useSNS is use_sqs.SNSPublisher
 for name in REQUIRED:
@@ -332,9 +332,9 @@ print(f"public API OK: {len(REQUIRED)} names")
 
 ## Version & compatibility
 
-- **基准**：`use-sqs 0.1.1`（`__version__` 与 `pyproject.toml` 一致；仓库 `main` commit `03a454d`，2026-12-10）。
+- **基准**：`use-sqs 0.2.1`（发布 commit `88b5ff7`，tag `0.2.1`，2026-12-14）。0.2.1 起 `__version__` 读自已安装包的 `importlib.metadata`，与安装元数据一致；包未安装时会回退为 `0.0.0+unknown`。
 - **Python 边界**：仓库当前 `requires-python >=3.11`，CI 覆盖 Python 3.11 和 3.12。
-- **发布边界**：PyPI 上的 0.1.1 元数据显示 `Requires-Python >=3.8`，这是旧发布元数据；不要据此把本仓库当前 main 装到 Python 3.8–3.10。运行时依赖声明仍是 `boto3>=1.37.38` 和 `typing-extensions>=4.1.0`。
-- **推荐约束**：项目仍是 0.x，建议使用 `use-sqs>=0.1.1,<0.2`；需要保证本文件对应的仓库当前行为时，直接从 commit 或本地 wheel 安装。
+- **发布边界**：PyPI 上 0.2.1 的元数据与 `pyproject.toml` 一致：`Requires-Python >=3.11`、License MIT；运行时依赖声明仍是 `boto3>=1.37.38` 和 `typing-extensions>=4.1.0`。
+- **推荐约束**：项目仍是 0.x，建议使用 `use-sqs>=0.2.1,<0.3`；需要保证本文件对应的仓库当前行为时，直接从 commit 或本地 wheel 安装。
 - **异步兼容**：没有 async 方法。asyncio 应用应通过 `asyncio.to_thread()` 调用短操作，或让后台消费线程独立运行；不要在事件循环线程里直接等待重试。
 - **打包边界**：`skills/use-sqs/SKILL.md` 只存在于仓库，不会进入 wheel；构建产物只包含 `use_sqs/` 包。
