@@ -37,7 +37,16 @@ ignore = [
 [tool.hatch.build.targets.wheel]
 packages = ["src/use_sqs"]
 
+[tool.uv]
+# 索引按声明顺序优先；default 索引永远最低优先级（作兜底）。
+# unsafe-first-match 让 aliyun 返回 403 时继续向 pypi 查找，否则 first-index 会直接失败。
+index-strategy = "unsafe-first-match"
+
 [[tool.uv.index]]
 name = "aliyun"
 url = "https://mirrors.aliyun.com/pypi/simple/"
+
+[[tool.uv.index]]
+name = "pypi"
+url = "https://pypi.org/simple/"
 default = true
