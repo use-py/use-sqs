@@ -332,7 +332,7 @@ print(f"public API OK: {len(REQUIRED)} names")
 
 ## Version & compatibility
 
-- **基准**：`use-sqs 0.2.1`（发布 commit `88b5ff7`，tag `0.2.1`，2026-12-14）。0.2.1 起 `__version__` 读自已安装包的 `importlib.metadata`，与安装元数据一致；包未安装时会回退为 `0.0.0+unknown`。
+- **基准**：`use-sqs 0.2.1`（发布 commit `88b5ff7`，tag `0.2.1`，2026-12-14）。0.2.1 起 `__version__` 读自已安装包的 `importlib.metadata`，与安装元数据一致；包未安装时会回退为 `0.0.0`。
 - **Python 边界**：仓库当前 `requires-python >=3.11`，CI 覆盖 Python 3.11 和 3.12。
 - **发布边界**：PyPI 上 0.2.1 的元数据与 `pyproject.toml` 一致：`Requires-Python >=3.11`、License MIT；运行时依赖声明仍是 `boto3>=1.37.38` 和 `typing-extensions>=4.1.0`。
 - **推荐约束**：项目仍是 0.x，建议使用 `use-sqs>=0.2.1,<0.3`；需要保证本文件对应的仓库当前行为时，直接从 commit 或本地 wheel 安装。
